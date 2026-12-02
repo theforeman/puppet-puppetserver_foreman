@@ -13,6 +13,8 @@
 #   The SSL key file path to use
 # @param puppet_etcdir
 #   The directory used to put the configuration in.
+# @param puppet_signeddir
+#   The directory where the CA stores signed certificates.
 # @param puppet_user
 #   The user used to run the Puppetserver
 # @param puppet_group
@@ -24,6 +26,8 @@
 #   The timeout to use on HTTP calls in the ENC script
 # @param enc_upload_facts
 #   Whether to configure the ENC to send facts to Foreman
+# @param enc_include_trusted_facts
+#   Whether to configure the ENC to send trusted facts to Foreman
 # @param puppet_home
 #   The Puppet home where the YAML files with facts live. Used for the ENC script
 # @param enc_fact_extension
@@ -51,12 +55,14 @@ class puppetserver_foreman (
   Boolean $enc = true,
   Integer[0] $enc_timeout = 60,
   Boolean $enc_upload_facts = true,
+  Boolean $enc_include_trusted_facts = false,
   Enum['yaml', 'json'] $enc_fact_extension = $puppetserver_foreman::params::enc_fact_extension,
   Stdlib::Absolutepath $puppet_home = $puppetserver_foreman::params::puppet_home,
   String $puppet_user = $puppetserver_foreman::params::puppet_user,
   String $puppet_group = $puppet_user,
   Stdlib::Absolutepath $puppet_basedir = $puppetserver_foreman::params::puppet_basedir,
   Stdlib::Absolutepath $puppet_etcdir = $puppetserver_foreman::params::puppet_etcdir,
+  Stdlib::Absolutepath $puppet_signeddir = $puppetserver_foreman::params::puppet_signeddir,
   Boolean $reports = true,
   Integer[0] $reports_timeout = 60,
   Integer[0] $report_retry_limit = 1,
