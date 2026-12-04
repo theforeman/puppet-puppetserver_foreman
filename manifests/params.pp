@@ -45,6 +45,8 @@ class puppetserver_foreman::params {
     $puppet_ssldir = "${puppet_home}/ssl"
   }
 
+  $puppet_signeddir = '/etc/puppet/puppetserver/ca/signed'
+
   # If CA is specified, remote Foreman host will be verified in reports/ENC scripts
   $client_ssl_ca   = "${puppet_ssldir}/certs/ca.pem"
   # Used to authenticate to Foreman, required if require_ssl_puppetmasters is enabled

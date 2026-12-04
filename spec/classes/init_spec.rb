@@ -57,6 +57,7 @@ describe 'puppetserver_foreman' do
             .with_puppet_home(var_dir)
             .with_puppet_basedir("#{site_ruby}/puppet")
             .with_puppet_etcdir(etc_dir)
+            .with_puppet_signeddir('/etc/puppet/puppetserver/ca/signed')
             .with_ssl_ca(%r{^#{ssl_dir}/.+\.pem$})
             .with_ssl_cert(%r{^#{ssl_dir}/.+\.pem$})
             .with_ssl_key(%r{^#{ssl_dir}/.+\.pem$})
@@ -124,9 +125,11 @@ describe 'puppetserver_foreman' do
             ":ssl_ca: \"#{ssl_dir}/certs/ca.pem\"",
             ":ssl_cert: \"#{ssl_dir}/certs/foreman.example.com.pem\"",
             ":ssl_key: \"#{ssl_dir}/private_keys/foreman.example.com.pem\"",
+            ":puppetsigneddir: \"/etc/puppet/puppetserver/ca/signed\"",
             ":puppetdir: \"#{var_dir}\"",
             ':puppetuser: "puppet"',
             ':facts: true',
+            ':trusted_facts: false',
             ":fact_extension: \"#{fact_extension}\"",
             ':timeout: 60',
             ':report_timeout: 60',
